@@ -10,6 +10,7 @@ Construção incremental da aplicação web da Arena Sunset com React e Vite, fo
 - [x] **Phase 2: Apresentação da Arena e Landing Page** - Construção dos componentes visuais (Header, Hero, Modalidades e Diferenciais) com props (completed 2026-11-05)
 - [x] **Phase 3: Formulário de Cadastro e Controle de Estado** - Implementação do formulário controlado com `useState`, validações, feedbacks e listagem em memória (completed 2026-11-05)
 - [ ] **Phase 4: Responsividade, Polimento e Preparação da Apresentação** - Adaptação mobile completa, componente Footer e comentários explicativos no código
+- [ ] **Phase 5: Incremento 02 - SPA e Clima Open-Meteo**
 
 ## Phase Details
 
@@ -72,7 +73,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -80,3 +81,14 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 2. Apresentação da Arena e Landing Page | 1/1 | Complete    | 2026-11-05 |
 | 3. Formulário de Cadastro e Controle de Estado | 1/1 | Complete    | 2026-11-05 |
 | 4. Responsividade, Polimento e Preparação | 0/1 | Not started | - |
+| 5. Incremento 02 - SPA e Clima Open-Meteo | 0/0 | Not started | - |
+
+### Phase 5: Incremento 02 - SPA e Clima Open-Meteo
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 4
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 5 to break down)

@@ -22,12 +22,17 @@
       "number": "4",
       "name": "Responsividade, Polimento e Preparação",
       "status": "pending"
+    },
+    {
+      "number": "5",
+      "name": "Incremento 02 - SPA e Clima Open-Meteo",
+      "status": "pending"
     }
   ],
   "next": {
     "command": "/gsd-progress --next",
     "label": "Advance to the next step (plan phase 4)",
-    "reason": "Phase 4 of 4 — needs a plan"
+    "reason": "Phase 4 of 5 — needs a plan"
   },
-  "updated_at": "2026-11-05T14:16:49.268Z"
+  "updated_at": "2026-12-16T12:46:57.361Z"
 }
