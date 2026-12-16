@@ -101,7 +101,8 @@
   transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.header-nav-link:hover {
+.header-nav-link:hover,
+.header-nav-link--ativo {
   color: var(--color-primary);
   background-color: var(--color-surface-sand);
 }

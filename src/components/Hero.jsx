@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import BadgeExemplo from './BadgeExemplo.jsx'
 import './Hero.css'
 
@@ -52,13 +53,13 @@ function Hero() {
 
         {/* Grupo de Ações Principais (CTAs) */}
         <div className="hero-acoes">
-          <a href="#cadastro" className="hero-btn hero-btn--primary">
+          <Link to="/cadastro" className="hero-btn hero-btn--primary">
             <span>Garantir Meu Cadastro</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
             </svg>
-          </a>
+          </Link>
           <a href="#modalidades" className="hero-btn hero-btn--secondary">
             <span>Conhecer as Modalidades</span>
           </a>

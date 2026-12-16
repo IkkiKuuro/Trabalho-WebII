@@ -1,37 +1,35 @@
 import React from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import './Header.css'
 
 /**
  * ==============================================================================
- * COMPONENTE DIDÁTICO: Header (Barra de Navegação Superior)
+ * COMPONENTE DIDÁTICO: Header (Barra de Navegação Superior - SPA)
  * ==============================================================================
  *
  * CONCEITOS IMPORTANTES PARA A DEFESA / APRESENTAÇÃO:
  *
- * 1. COMPONENTE FUNCIONAL SEM ESTADO (Stateless / Presentational):
- *    O Header é um componente puramente visual de apresentação. Ele não precisa
- *    de 'useState' neste momento pois sua função principal é renderizar a identidade
- *    visual da arena e os links de navegação estáticos.
+ * 1. NAVEGAÇÃO SPA COM <Link> (React Router):
+ *    No lugar de âncoras HTML tradicionais (<a>), utilizamos o componente '<Link>'
+ *    do 'react-router-dom'. Isso permite alternar entre as páginas ('/', '/clima'
+ *    e '/cadastro') atualizando a URL e renderizando o novo conteúdo sem
+ *    recarregamento completo da página pelo navegador.
  *
- * 2. ESTRUTURAÇÃO SEMÂNTICA (HTML5):
- *    Utilizamos tags semânticas (<header>, <nav>, <ul>, <li>, <a>) que melhoram
- *    a acessibilidade para leitores de tela e a indexação por mecanismos de busca (SEO).
- *
- * 3. NAVEGAÇÃO SUAVE POR ÂNCORAS LOCAIS:
- *    Os atributos 'href="#hero"', 'href="#modalidades"', etc., apontam para os 'id'
- *    das seções correspondentes na mesma página. Em conjunto com a regra CSS
- *    'scroll-behavior: smooth' configurada no 'global.css', o navegador realiza uma
- *    rolagem animada suave e natural até o elemento alvo.
+ * 2. DESTAQUE DE ROTA ATIVA COM useLocation():
+ *    O hook 'useLocation()' retorna o caminho atual ('pathname'), permitindo
+ *    aplicar a classe visual '.header-nav-link--ativo' no link correspondente.
  * ==============================================================================
  */
 function Header() {
+  const { pathname } = useLocation()
+
   return (
     <header className="header-principal">
       <div className="container header-container">
         {/* Identidade Visual / Logotipo da Arena */}
-        <a href="#hero" className="header-logo" title="Ir para o início - Arena Sunset">
+        <Link to="/" className="header-logo" title="Ir para o início - Arena Sunset">
           <div className="header-logo-icone" aria-hidden="true">
-            {/* Ícone SVG inline representando o sol da Arena Sunset e raquete de esporte de areia */}
+            {/* Ícone SVG inline representando o sol da Arena Sunset */}
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="5" />
               <line x1="12" y1="1" x2="12" y2="3" />
@@ -48,30 +46,34 @@ function Header() {
             <span className="header-logo-titulo">Arena Sunset</span>
             <span className="header-logo-subtitulo">Sunset Sand Sports</span>
           </div>
-        </a>
+        </Link>
 
-        {/* Menu de Navegação Semântica com Âncoras */}
+        {/* Menu de Navegação Semântica SPA com <Link> */}
         <nav className="header-nav" aria-label="Navegação principal">
           <ul className="header-nav-lista">
             <li className="header-nav-item">
-              <a href="#hero" className="header-nav-link">
+              <Link
+                to="/"
+                className={`header-nav-link ${pathname === '/' ? 'header-nav-link--ativo' : ''}`}
+              >
                 Início
-              </a>
+              </Link>
             </li>
             <li className="header-nav-item">
-              <a href="#modalidades" className="header-nav-link">
-                Modalidades
-              </a>
+              <Link
+                to="/clima"
+                className={`header-nav-link ${pathname === '/clima' ? 'header-nav-link--ativo' : ''}`}
+              >
+                Clima
+              </Link>
             </li>
             <li className="header-nav-item">
-              <a href="#diferenciais" className="header-nav-link">
-                Diferenciais
-              </a>
-            </li>
-            <li className="header-nav-item">
-              <a href="#cadastro" className="header-nav-link header-nav-link--cta">
+              <Link
+                to="/cadastro"
+                className="header-nav-link header-nav-link--cta"
+              >
                 Garantir Cadastro
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>
