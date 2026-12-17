@@ -2,32 +2,8 @@ import React from 'react'
 import CardModalidade from './CardModalidade.jsx'
 import './Modalidades.css'
 
-/**
- * ==============================================================================
- * COMPONENTE DIDÁTICO: Modalidades (Seção de Esportes de Areia)
- * ==============================================================================
- *
- * CONCEITOS IMPORTANTES PARA A DEFESA / APRESENTAÇÃO:
- *
- * 1. RENDERIZAÇÃO DINÂMICA DE LISTAS (.map()):
- *    Em vez de repetir 3 vezes a estrutura HTML para cada esporte, definimos uma
- *    fonte de dados (array de objetos 'modalidades') e utilizamos a função nativa
- *    '.map()' do JavaScript para iterar e retornar um componente 'CardModalidade'.
- *
- * 2. PROPRIEDADE 'key' NO REACT:
- *    Ao renderizar elementos iterativos, o React exige uma propriedade 'key' única
- *    e estável em cada item (aqui usamos 'modalidade.id'). O React utiliza essa chave
- *    em seu algoritmo de reconciliação (Virtual DOM) para identificar eficientemente
- *    quais itens foram adicionados, alterados ou removidos.
- *
- * 3. PASSAGEM EXPLÍCITA DE PROPS (Componente Pai para Componente Filho):
- *    Demonstramos a comunicação unidirecional de dados do React: o componente pai
- *    (Modalidades) repassa informações para o componente filho (CardModalidade)
- *    através de atributos JSX desestruturados.
- * ==============================================================================
- */
 function Modalidades() {
-  // Lista centralizada com os dados das modalidades esportivas da Arena Sunset
+
   const modalidades = [
     {
       id: 'beach-tennis',
@@ -96,7 +72,7 @@ function Modalidades() {
   return (
     <section id="modalidades" className="modalidades-secao">
       <div className="container">
-        {/* Cabeçalho da Seção com Título Semântico H2 */}
+
         <div className="modalidades-cabecalho">
           <span className="modalidades-categoria">Modalidades da Arena</span>
           <h2 className="modalidades-titulo">Modalidades Esportivas</h2>
@@ -105,7 +81,6 @@ function Modalidades() {
           </p>
         </div>
 
-        {/* Grid de Cards das Modalidades */}
         <div className="modalidades-grid">
           {modalidades.map((modalidade) => (
             <CardModalidade

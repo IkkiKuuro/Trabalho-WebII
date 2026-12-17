@@ -1,20 +1,7 @@
-/**
- * ==============================================================================
- * ESTILIZAÇÃO: ListaAtletas.css (Arena Sunset)
- * ==============================================================================
- *
- * Estilos para o cabeçalho de listagem, empty state instrutivo e grade responsiva
- * de cards dos praticantes cadastrados na Arena Sunset.
- * ==============================================================================
- */
-
 .lista-atletas-secao {
   margin-top: var(--space-2xl);
 }
 
-/* ----------------------------------------------------------------------------
- * Cabeçalho da Listagem
- * ---------------------------------------------------------------------------- */
 .lista-atletas-cabecalho {
   display: flex;
   justify-content: space-between;
@@ -53,9 +40,6 @@
   letter-spacing: 0.02em;
 }
 
-/* ----------------------------------------------------------------------------
- * Estado Vazio (Empty State)
- * ---------------------------------------------------------------------------- */
 .lista-vazia {
   text-align: center;
   padding: var(--space-2xl) var(--space-lg);
@@ -93,18 +77,12 @@
   margin: 0 auto;
 }
 
-/* ----------------------------------------------------------------------------
- * Grade Responsiva de Cards de Atletas
- * ---------------------------------------------------------------------------- */
 .grade-atletas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: var(--space-md);
 }
 
-/* ----------------------------------------------------------------------------
- * Responsividade
- * ---------------------------------------------------------------------------- */
 @media (max-width: 640px) {
   .lista-atletas-cabecalho {
     flex-direction: column;

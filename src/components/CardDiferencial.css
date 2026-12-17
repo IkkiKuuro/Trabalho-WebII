@@ -1,11 +1,3 @@
-/**
- * ==============================================================================
- * ESTILOS DO COMPONENTE: CardDiferencial.css
- * ==============================================================================
- * Card modular para apresentação de infraestrutura e diferenciais da arena.
- * ==============================================================================
- */
-
 .card-diferencial {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -23,7 +15,6 @@
   border-color: var(--color-border-focus);
 }
 
-/* Topo: Ícone e Selo de Destaque */
 .card-diferencial-topo {
   display: flex;
   align-items: center;
@@ -62,7 +53,6 @@
   text-transform: uppercase;
 }
 
-/* Tipografia */
 .card-diferencial-titulo {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);

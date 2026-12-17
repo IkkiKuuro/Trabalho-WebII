@@ -1,11 +1,3 @@
-/**
- * ==============================================================================
- * ESTILOS DO COMPONENTE: Diferenciais.css
- * ==============================================================================
- * Seção de diferenciais da arena com fundo em tom de areia suave e grid responsivo.
- * ==============================================================================
- */
-
 .diferenciais-secao {
   padding-top: var(--space-2xl);
   padding-bottom: var(--space-2xl);
@@ -46,16 +38,12 @@
   line-height: var(--line-height-relaxed);
 }
 
-/* Grid com os 4 Diferenciais */
 .diferenciais-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-md);
 }
 
-/* ----------------------------------------------------------------------------
- * Responsividade para Telas Menores
- * ---------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
   .diferenciais-grid {
     grid-template-columns: repeat(2, 1fr);

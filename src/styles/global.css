@@ -1,17 +1,5 @@
-/**
- * ==============================================================================
- * ARENA SUNSET - ESTILOS GLOBAIS E RESET
- * ==============================================================================
- * Importa o arquivo de variáveis (tokens) e define as regras base de renderização
- * e tipografia de toda a aplicação em CSS puro.
- * ==============================================================================
- */
-
 @import './variables.css';
 
-/* ----------------------------------------------------------------------------
- * RESET BÁSICO E BOX SIZING
- * ---------------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -36,9 +24,6 @@ body {
   min-height: 100vh;
 }
 
-/* ----------------------------------------------------------------------------
- * TIPOGRAFIA PADRÃO
- * ---------------------------------------------------------------------------- */
 h1, h2, h3, h4, h5, h6 {
   color: var(--color-text);
   font-weight: var(--font-weight-bold);
@@ -92,9 +77,6 @@ input, select, textarea {
   font-size: var(--font-size-md);
 }
 
-/* ----------------------------------------------------------------------------
- * ESTRUTURA E CONTAINERS COMUNS
- * ---------------------------------------------------------------------------- */
 .container {
   width: 100%;
   max-width: var(--container-max-width);
@@ -111,9 +93,6 @@ input, select, textarea {
   }
 }
 
-/* ----------------------------------------------------------------------------
- * SEÇÃO PREVIEW DE CADASTRO (Fase 02 - Ancoragem para Fase 03)
- * ---------------------------------------------------------------------------- */
 .cadastro-secao,
 .cadastro-preview-secao {
   padding-top: var(--space-2xl);
@@ -209,4 +188,3 @@ input, select, textarea {
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
-

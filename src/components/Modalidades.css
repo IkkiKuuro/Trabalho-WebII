@@ -1,11 +1,3 @@
-/**
- * ==============================================================================
- * ESTILOS DO COMPONENTE: Modalidades.css
- * ==============================================================================
- * Seção de apresentação dos esportes em grid responsivo com cards elevados.
- * ==============================================================================
- */
-
 .modalidades-secao {
   padding-top: var(--space-2xl);
   padding-bottom: var(--space-2xl);
@@ -44,16 +36,12 @@
   line-height: var(--line-height-relaxed);
 }
 
-/* Grid de Cards das Modalidades */
 .modalidades-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-lg);
 }
 
-/* ----------------------------------------------------------------------------
- * Responsividade para Telas Menores
- * ---------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
   .modalidades-grid {
     grid-template-columns: repeat(2, 1fr);

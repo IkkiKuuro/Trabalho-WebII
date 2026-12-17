@@ -1,78 +1,39 @@
 import React, { useState } from 'react'
 import './FormularioCadastro.css'
 
-/**
- * ==============================================================================
- * COMPONENTE DIDÁTICO: FormularioCadastro (Cadastro com Validação Reativa)
- * ==============================================================================
- *
- * CONCEITOS IMPORTANTES PARA A DEFESA / APRESENTAÇÃO:
- *
- * 1. FORMULÁRIOS CONTROLADOS COM ESTADOS INDIVIDUAIS:
- *    Cada campo de formulário ('nome', 'email', 'telefone', 'modalidade') possui
- *    sua própria variável de estado gerenciada pelo hook 'useState'. Qualquer
- *    alteração no DOM atualiza o estado em tempo real (Controlled Components).
- *
- * 2. TRATAMENTO REATIVO DE ERROS (Reactive Error Handling):
- *    - O estado 'erros' armazena um mapa chave/valor com as falhas de validação.
- *    - Se 'erros.nome' existir, o input recebe a classe CSS '.campo-invalido'
- *      (borda vermelha) e exibe uma mensagem descritiva logo abaixo.
- *    - Ao digitar em um campo com erro, limpamos reativamente a falha daquele
- *      campo específico, oferecendo feedback instantâneo ao usuário.
- *
- * 3. PREVENÇÃO DE RECARREGAMENTO ('e.preventDefault()'):
- *    Garante que a página não sofra recarregamento completo durante a submissão,
- *    permitindo validação defensiva 100% no cliente antes de alterar o estado.
- *
- * 4. FEEDBACK DE SUCESSO E RESET DE CAMPOS (FORM-04, FORM-05):
- *    Após cadastrar com sucesso, ativamos o banner de confirmação e redefinimos
- *    os campos para o estado inicial, preparando o formulário para um novo registro.
- * ==============================================================================
- */
 function FormularioCadastro({ onCadastrarAtleta }) {
-  // 1. Estados dos campos do formulário
+
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [telefone, setTelefone] = useState('')
-  const [modalidade, setModalidade] = useState('beach-tennis') // Modalidade padrão per FORM-02
+  const [modalidade, setModalidade] = useState('beach-tennis')
 
-  // 2. Estados de feedback e validação
   const [erros, setErros] = useState({})
   const [mensagemSucesso, setMensagemSucesso] = useState(false)
 
-  // Opções de modalidades esportivas permitidas
   const opcoesModalidades = [
     { id: 'beach-tennis', nome: 'Beach Tennis' },
     { id: 'futevolei', nome: 'Futevôlei' },
     { id: 'volei-praia', nome: 'Vôlei de Praia' }
   ]
 
-  /**
-   * Função pura de validação defensiva dos dados
-   * @param {Object} dados - Objeto contendo nome, email, telefone e modalidade
-   * @returns {Object} Objeto com os erros identificados (vazio se tudo válido)
-   */
   const validarCampos = (dados) => {
     const novosErros = {}
 
-    // Validação do Nome: obrigatório e mínimo de 3 caracteres não-espaço
     if (!dados.nome || dados.nome.trim().length < 3) {
       novosErros.nome = 'Informe o nome completo do atleta (mínimo de 3 caracteres).'
     }
 
-    // Validação do E-mail: obrigatório e formato padrão com @ e domínio
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!dados.email || !regexEmail.test(dados.email.trim())) {
       novosErros.email = 'Informe um endereço de e-mail válido (ex: atleta@exemplo.com).'
     }
 
-    // Validação do Telefone: obrigatório e ao menos 10 dígitos numéricos (DDD + número)
     const digitosTelefone = dados.telefone ? dados.telefone.replace(/\D/g, '') : ''
     if (!dados.telefone || digitosTelefone.length < 10) {
       novosErros.telefone = 'Informe um número de telefone com DDD para contato.'
     }
 
-    // Validação da Modalidade: deve ser uma das opções suportadas
     const modalidadesValidas = ['beach-tennis', 'futevolei', 'volei-praia']
     if (!dados.modalidade || !modalidadesValidas.includes(dados.modalidade)) {
       novosErros.modalidade = 'Selecione uma das modalidades esportivas disponíveis.'
@@ -81,10 +42,6 @@ function FormularioCadastro({ onCadastrarAtleta }) {
     return novosErros
   }
 
-  /**
-   * Remove o erro de um campo específico quando o usuário começa a corrigir
-   * @param {string} campo - Nome da chave no objeto de erros
-   */
   const limparErroCampo = (campo) => {
     if (erros[campo]) {
       setErros((prev) => {
@@ -95,25 +52,19 @@ function FormularioCadastro({ onCadastrarAtleta }) {
     }
   }
 
-  /**
-   * Manipulador da submissão do formulário
-   */
   const handleSubmit = (e) => {
-    // 1. Prevenção obrigatória do comportamento padrão do navegador
+
     e.preventDefault()
 
-    // 2. Validação dos dados atuais dos estados
     const dadosFormulario = { nome, email, telefone, modalidade }
     const validacoes = validarCampos(dadosFormulario)
 
-    // Se houver algum erro de validação:
     if (Object.keys(validacoes).length > 0) {
       setErros(validacoes)
       setMensagemSucesso(false)
       return
     }
 
-    // Se válido: limpa erros e aciona cadastro
     setErros({})
 
     const novoAtleta = {
@@ -129,10 +80,8 @@ function FormularioCadastro({ onCadastrarAtleta }) {
       onCadastrarAtleta(novoAtleta)
     }
 
-    // Exibe banner de sucesso
     setMensagemSucesso(true)
 
-    // Reset automático dos campos de texto (FORM-05)
     setNome('')
     setEmail('')
     setTelefone('')
@@ -149,7 +98,6 @@ function FormularioCadastro({ onCadastrarAtleta }) {
         </p>
       </div>
 
-      {/* Banner de Erro Geral quando a validação falhar */}
       {Object.keys(erros).length > 0 && (
         <div className="banner-alerta-erro" role="alert">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -161,7 +109,6 @@ function FormularioCadastro({ onCadastrarAtleta }) {
         </div>
       )}
 
-      {/* Banner de Confirmação de Sucesso (FORM-04) */}
       {mensagemSucesso && (
         <div className="banner-alerta-sucesso" role="status">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -173,7 +120,7 @@ function FormularioCadastro({ onCadastrarAtleta }) {
       )}
 
       <form onSubmit={handleSubmit} className="formulario-corpo" noValidate>
-        {/* Seletor de Modalidade Esportiva em Chips Interativos */}
+
         <div className="grupo-campo">
           <label className="label-campo">Modalidade Esportiva Preferida *</label>
           <div className="chips-modalidades" role="group" aria-label="Seleção de modalidade esportiva">
@@ -199,7 +146,6 @@ function FormularioCadastro({ onCadastrarAtleta }) {
           )}
         </div>
 
-        {/* Campo: Nome Completo */}
         <div className="grupo-campo">
           <label htmlFor="campo-nome" className="label-campo">
             Nome Completo *
@@ -225,7 +171,6 @@ function FormularioCadastro({ onCadastrarAtleta }) {
           )}
         </div>
 
-        {/* Campo: E-mail */}
         <div className="grupo-campo">
           <label htmlFor="campo-email" className="label-campo">
             E-mail *
@@ -251,7 +196,6 @@ function FormularioCadastro({ onCadastrarAtleta }) {
           )}
         </div>
 
-        {/* Campo: Telefone */}
         <div className="grupo-campo">
           <label htmlFor="campo-telefone" className="label-campo">
             Telefone *
@@ -277,7 +221,6 @@ function FormularioCadastro({ onCadastrarAtleta }) {
           )}
         </div>
 
-        {/* Botão de Submissão Principal */}
         <button type="submit" className="btn-cadastrar-atleta">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <line x1="12" y1="5" x2="12" y2="19" />

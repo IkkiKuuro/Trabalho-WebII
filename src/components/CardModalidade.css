@@ -1,11 +1,3 @@
-/**
- * ==============================================================================
- * ESTILOS DO COMPONENTE: CardModalidade.css
- * ==============================================================================
- * Card esportivo moderno com efeito hover lift, sombra suave e tokens de design.
- * ==============================================================================
- */
-
 .card-modalidade {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -25,7 +17,6 @@
   border-color: var(--color-border-focus);
 }
 
-/* Faixa sutil no topo do card ao passar o mouse */
 .card-modalidade::before {
   content: '';
   position: absolute;
@@ -42,7 +33,6 @@
   opacity: 1;
 }
 
-/* Cabeçalho: Ícone e Badge */
 .card-modalidade-topo {
   display: flex;
   align-items: center;
@@ -76,7 +66,6 @@
   border: 1px solid var(--color-border);
 }
 
-/* Tipografia do Card */
 .card-modalidade-titulo {
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-bold);
@@ -93,7 +82,6 @@
   flex-grow: 1;
 }
 
-/* Lista de Detalhes da Modalidade */
 .card-modalidade-detalhes {
   list-style: none;
   padding: 0;
@@ -117,7 +105,6 @@
   flex-shrink: 0;
 }
 
-/* Rodapé com Link / Ação do Card */
 .card-modalidade-rodape {
   border-top: 1px solid var(--color-border-subtle);
   padding-top: var(--space-md);

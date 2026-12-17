@@ -1,12 +1,3 @@
-/**
- * ==============================================================================
- * ESTILOS DO COMPONENTE: Hero.css
- * ==============================================================================
- * Seção de boas-vindas com gradiente suave do pôr do sol, tipografia de grande
- * porte, botões de ação e chips com métricas rápidas.
- * ==============================================================================
- */
-
 .hero-secao {
   position: relative;
   overflow: hidden;
@@ -16,7 +7,6 @@
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
-/* Efeito de iluminação suave em degradê evocando o pôr do sol */
 .hero-secao::before {
   content: '';
   position: absolute;
@@ -40,7 +30,6 @@
   max-width: 900px;
 }
 
-/* Badges superiores */
 .hero-badges {
   display: flex;
   flex-wrap: wrap;
@@ -49,7 +38,6 @@
   margin-bottom: var(--space-md);
 }
 
-/* Slogan temático */
 .hero-slogan {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
@@ -59,7 +47,6 @@
   margin-bottom: var(--space-sm);
 }
 
-/* Título H1 em destaque ExtraBold */
 .hero-titulo {
   font-size: var(--font-size-5xl);
   font-weight: var(--font-weight-extrabold);
@@ -69,7 +56,6 @@
   margin-bottom: var(--space-md);
 }
 
-/* Subtítulo descritivo */
 .hero-descricao {
   font-size: var(--font-size-lg);
   color: var(--color-text-muted);
@@ -78,7 +64,6 @@
   margin-bottom: var(--space-xl);
 }
 
-/* Grupo de Ações (CTAs) */
 .hero-acoes {
   display: flex;
   flex-wrap: wrap;
@@ -102,7 +87,6 @@
   transition: all var(--transition-normal);
 }
 
-/* CTA Primário (Terracotta Sunset) */
 .hero-btn--primary {
   background-color: var(--color-primary);
   color: #FFFFFF;
@@ -116,7 +100,6 @@
   box-shadow: 0 14px 28px -6px rgba(249, 115, 22, 0.45);
 }
 
-/* CTA Secundário (Ocean Blue) */
 .hero-btn--secondary {
   background-color: var(--color-surface);
   color: var(--color-secondary-dark);
@@ -131,7 +114,6 @@
   box-shadow: var(--shadow-hover);
 }
 
-/* Chips e Destaques rápidos */
 .hero-destaques {
   display: flex;
   flex-wrap: wrap;
@@ -164,9 +146,6 @@
   display: inline-block;
 }
 
-/* ----------------------------------------------------------------------------
- * Responsividade para Dispositivos Móveis
- * ---------------------------------------------------------------------------- */
 @media (max-width: 768px) {
   .hero-secao {
     padding-top: var(--space-xl);

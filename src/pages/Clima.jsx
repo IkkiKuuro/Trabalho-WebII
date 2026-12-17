@@ -3,37 +3,6 @@ import { buscarClimaArena } from '../services/climaService.js'
 import BadgeExemplo from '../components/BadgeExemplo.jsx'
 import './Clima.css'
 
-/**
- * ==============================================================================
- * PÁGINA: Clima (Condições Climáticas em Tempo Real - Open-Meteo)
- * ==============================================================================
- *
- * CONCEITOS IMPORTANTES PARA A DEFESA / APRESENTAÇÃO:
- *
- * 1. EFEITOS COLATERAIS COM useEffect:
- *    O hook 'useEffect(..., [])' executa a busca assíncrona na API Open-Meteo
- *    assim que o componente é montado na tela.
- *
- * 2. REQUISIÇÃO ASSÍNCRONA COM async/await E try/catch:
- *    Como operações de rede são assíncronas, declaramos uma função 'async'
- *    interna ao 'useEffect' utilizando 'await' para aguardar a resposta do
- *    'axios', tratando falhas com 'try/catch' e encerrando o carregamento no
- *    bloco 'finally'.
- *
- * 3. GERENCIAMENTO DE ESTADO COM useState:
- *    Controlamos três estados essenciais de UX para consumo de APIs:
- *    - 'clima': armazena os dados retornados pela Open-Meteo.
- *    - 'carregando': exibe feedback visual enquanto a requisição está em curso.
- *    - 'erro': exibe mensagem amigável caso haja falha de conexão ou API.
- * ==============================================================================
- */
-
-/**
- * Gera uma recomendação esportiva dinâmica com base na temperatura e no vento.
- * @param {number} temperatura - Temperatura atual em °C
- * @param {number} velocidadeVento - Velocidade do vento em km/h
- * @returns {Object} Objeto com nível ('ideal' | 'atencao' | 'alerta'), título e mensagem
- */
 function gerarRecomendacaoAtleta(temperatura, velocidadeVento) {
   if (velocidadeVento >= 25) {
     return {
@@ -96,7 +65,7 @@ function Clima() {
   return (
     <section className="clima-secao">
       <div className="container">
-        {/* Cabeçalho da Seção */}
+
         <header className="clima-cabecalho">
           <div className="clima-badges">
             <BadgeExemplo texto="Tempo Real • Open-Meteo" tipo="esporte" />
@@ -109,7 +78,6 @@ function Clima() {
           </p>
         </header>
 
-        {/* Estado de Carregamento */}
         {carregando && (
           <div className="clima-estado clima-estado--carregando" role="status">
             <div className="clima-spinner" aria-hidden="true"></div>
@@ -119,7 +87,6 @@ function Clima() {
           </div>
         )}
 
-        {/* Estado de Erro */}
         {!carregando && erro && (
           <div className="clima-estado clima-estado--erro" role="alert">
             <h2 className="clima-erro-titulo">Falha ao carregar o clima</h2>
@@ -134,11 +101,10 @@ function Clima() {
           </div>
         )}
 
-        {/* Exibição dos Dados Climáticos e Recomendação */}
         {!carregando && !erro && clima && (
           <div className="clima-conteudo">
             <div className="clima-grid">
-              {/* Card 1: Temperatura Atual */}
+
               <article className="clima-card clima-card--temperatura">
                 <div className="clima-card-topo">
                   <span className="clima-card-rotulo">Temperatura Atual</span>
@@ -154,7 +120,6 @@ function Clima() {
                 </p>
               </article>
 
-              {/* Card 2: Velocidade do Vento */}
               <article className="clima-card clima-card--vento">
                 <div className="clima-card-topo">
                   <span className="clima-card-rotulo">Velocidade do Vento</span>
@@ -171,7 +136,6 @@ function Clima() {
               </article>
             </div>
 
-            {/* Painel de Recomendação Dinâmica ao Atleta */}
             {recomendacao && (
               <article className={`clima-recomendacao clima-recomendacao--${recomendacao.nivel}`}>
                 <div className="clima-recomendacao-cabecalho">

@@ -1,13 +1,3 @@
-/**
- * ==============================================================================
- * ESTILIZAÇÃO: CardAtleta.css (Arena Sunset)
- * ==============================================================================
- *
- * Estilos para o card individual de exibição de atletas cadastrados.
- * Totalmente integrado às variáveis CSS do tema esportivo de areia.
- * ==============================================================================
- */
-
 .card-atleta {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -27,9 +17,6 @@
   border-color: #D6C7B8;
 }
 
-/* ----------------------------------------------------------------------------
- * Topo do Card (Badge de Modalidade e Ação Destrutiva)
- * ---------------------------------------------------------------------------- */
 .card-atleta-topo {
   display: flex;
   align-items: center;
@@ -48,7 +35,6 @@
   letter-spacing: 0.04em;
 }
 
-/* Variações de cor das badges por modalidade */
 .badge-beach-tennis {
   background-color: var(--color-primary-light);
   color: var(--color-primary-dark);
@@ -69,7 +55,6 @@
   color: var(--color-text-muted);
 }
 
-/* Botão de Remoção de Atleta */
 .btn-remover-atleta {
   width: 32px;
   height: 32px;
@@ -95,9 +80,6 @@
   outline-offset: 2px;
 }
 
-/* ----------------------------------------------------------------------------
- * Nome do Atleta (com proteção contra quebra de layout)
- * ---------------------------------------------------------------------------- */
 .atleta-nome {
   margin: 0;
   font-size: var(--font-size-lg);
@@ -108,9 +90,6 @@
   overflow-wrap: anywhere;
 }
 
-/* ----------------------------------------------------------------------------
- * Dados de Contato
- * ---------------------------------------------------------------------------- */
 .atleta-dados {
   display: flex;
   flex-direction: column;
@@ -138,9 +117,6 @@
   text-overflow: ellipsis;
 }
 
-/* ----------------------------------------------------------------------------
- * Rodapé do Card
- * ---------------------------------------------------------------------------- */
 .card-atleta-rodape {
   margin-top: auto;
   padding-top: var(--space-xs);

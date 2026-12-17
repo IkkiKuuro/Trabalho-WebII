@@ -1,33 +1,6 @@
 import React from 'react'
 import './CardAtleta.css'
 
-/**
- * ==============================================================================
- * COMPONENTE DIDÁTICO: CardAtleta (Cartão Individual do Praticante)
- * ==============================================================================
- *
- * CONCEITOS IMPORTANTES PARA A DEFESA / APRESENTAÇÃO:
- *
- * 1. PROPS DESESTRUTURADAS (Destructuring Props):
- *    Em vez de acessar 'props.nome', 'props.email', desestruturamos diretamente
- *    os parâmetros da função: '{ id, nome, email, telefone, modalidade, dataCadastro, onRemover }'.
- *    Isso torna a assinatura do componente autoexplicativa e o código muito mais legível.
- *
- * 2. COMUNICAÇÃO FILHO -> PAI VIA CALLBACKS (onRemover):
- *    Ao clicar no botão de remover, disparamos a função 'onRemover(id)' repassada pelo
- *    componente pai. O filho não manipula o estado global de atletas diretamente; ele
- *    apenas emite o evento com seu identificador único.
- *
- * 3. RENDERIZAÇÃO CONDICIONAL DE CLASSES (Badges por Modalidade):
- *    Utilizamos um mapeamento ou lógica condicional para atribuir classes e rótulos
- *    específicos a cada modalidade esportiva (Beach Tennis, Futevôlei, Vôlei de Praia),
- *    demonstrando a flexibilidade do JSX com JavaScript.
- *
- * 4. ROBUSTEZ VISUAL (Long-text Backstop):
- *    A classe '.atleta-nome' aplica 'word-break: break-word' e 'overflow-wrap: anywhere',
- *    garantindo que nomes extensos não quebrem o grid ou sobreponham elementos.
- * ==============================================================================
- */
 function CardAtleta({
   id,
   nome,
@@ -37,7 +10,7 @@ function CardAtleta({
   dataCadastro,
   onRemover
 }) {
-  // Configurações visuais de cada modalidade esportiva
+
   const modalidadesInfo = {
     'beach-tennis': {
       nome: 'Beach Tennis',
@@ -66,7 +39,7 @@ function CardAtleta({
 
   return (
     <article className="card-atleta" aria-label={`Atleta ${nome}`}>
-      {/* Topo do Card: Badge da Modalidade e Botão de Remoção */}
+
       <div className="card-atleta-topo">
         <span className={`badge-modalidade ${infoAtual.classeBadge}`}>
           {infoAtual.nome}
@@ -98,12 +71,10 @@ function CardAtleta({
         </button>
       </div>
 
-      {/* Nome do Atleta (com quebra segura de strings extensas) */}
       <h4 className="atleta-nome">{nome}</h4>
 
-      {/* Informações de Contato e Inscrição */}
       <div className="atleta-dados">
-        {/* E-mail */}
+
         <div className="dado-item">
           <svg
             className="dado-icone"
@@ -123,7 +94,6 @@ function CardAtleta({
           <span className="dado-valor">{email}</span>
         </div>
 
-        {/* Telefone */}
         <div className="dado-item">
           <svg
             className="dado-icone"
@@ -143,7 +113,6 @@ function CardAtleta({
         </div>
       </div>
 
-      {/* Rodapé do Card: Data de Inscrição */}
       <div className="card-atleta-rodape">
         <span className="atleta-registro">
           Inscrito em {dataCadastro || 'Hoje'}

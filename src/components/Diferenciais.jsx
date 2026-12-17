@@ -2,25 +2,8 @@ import React from 'react'
 import CardDiferencial from './CardDiferencial.jsx'
 import './Diferenciais.css'
 
-/**
- * ==============================================================================
- * COMPONENTE DIDÁTICO: Diferenciais (Infraestrutura da Arena)
- * ==============================================================================
- *
- * CONCEITOS IMPORTANTES PARA A DEFESA / APRESENTAÇÃO:
- *
- * 1. SEPARAÇÃO DE PREOCUPAÇÕES (Data vs Presentation):
- *    Os dados estruturados dos diferenciais (array 'diferenciais') ficam separados
- *    da casca visual. Isso facilita atualizações futuras de conteúdo sem a necessidade
- *    de alterar a marcação JSX.
- *
- * 2. COMPONENTE REUTILIZÁVEL FILHO:
- *    Cada item do array é transmitido para uma instância do componente 'CardDiferencial',
- *    reforçando a filosofia do React de criar blocos reutilizáveis com responsabilidade única.
- * ==============================================================================
- */
 function Diferenciais() {
-  // Lista com os 4 diferenciais principais da infraestrutura da Arena Sunset
+
   const diferenciais = [
     {
       id: 'quadras-cobertas',
@@ -87,7 +70,7 @@ function Diferenciais() {
   return (
     <section id="diferenciais" className="diferenciais-secao">
       <div className="container">
-        {/* Cabeçalho da Seção */}
+
         <div className="diferenciais-cabecalho">
           <span className="diferenciais-categoria">Nossa Estrutura</span>
           <h2 className="diferenciais-titulo">Por que escolher a Arena Sunset?</h2>
@@ -96,7 +79,6 @@ function Diferenciais() {
           </p>
         </div>
 
-        {/* Grid com os 4 Diferenciais */}
         <div className="diferenciais-grid">
           {diferenciais.map((item) => (
             <CardDiferencial

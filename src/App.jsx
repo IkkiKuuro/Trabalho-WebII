@@ -2,28 +2,8 @@ import React, { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import Header from './components/Header.jsx'
 
-/**
- * ==============================================================================
- * COMPONENTE DE LAYOUT PRINCIPAL: App.jsx (Arena Sunset - SPA)
- * ==============================================================================
- *
- * CONCEITOS IMPORTANTES PARA A DEFESA / APRESENTAÇÃO:
- *
- * 1. LAYOUT PERSISTENTE COM <Outlet /> (React Router):
- *    No Incremento 02, o 'App.jsx' atua como o layout raiz da aplicação.
- *    O 'Header' (Navbar fixa) e o 'footer' permanecem fixos na tela enquanto
- *    o componente '<Outlet />' renderiza dinamicamente a página ativa ('/',
- *    '/cadastro' ou '/clima') sem recarregar o navegador.
- *
- * 2. GERENCIAMENTO CENTRALIZADO DE ESTADO (useState + Outlet Context):
- *    O estado 'atletas' continua elevado no topo da árvore de componentes.
- *    Repassamos 'atletas', 'onCadastrarAtleta' e 'onRemoverAtleta' via propriedade
- *    'context' do '<Outlet />', garantindo que os dados não se percam quando o
- *    usuário navega entre as rotas da SPA.
- * ==============================================================================
- */
 function App() {
-  // Estado central de atletas cadastrados na sessão
+
   const [atletas, setAtletas] = useState([
     {
       id: 'atleta-demo-1',
@@ -43,28 +23,19 @@ function App() {
     }
   ])
 
-  /**
-   * Adiciona um novo atleta ao estado central preservando a imutabilidade
-   * @param {Object} novoAtleta - Objeto contendo dados do atleta recém-cadastrado
-   */
   const handleCadastrarAtleta = (novoAtleta) => {
     setAtletas((prev) => [novoAtleta, ...prev])
   }
 
-  /**
-   * Remove um atleta do estado central por seu identificador único
-   * @param {string} id - Identificador único do atleta a ser excluído
-   */
   const handleRemoverAtleta = (id) => {
     setAtletas((prev) => prev.filter((atleta) => atleta.id !== id))
   }
 
   return (
     <div className="app-arena-sunset">
-      {/* 1. Cabeçalho Fixo com Navegação SPA */}
+
       <Header />
 
-      {/* 2. Conteúdo Dinâmico da Rota Ativa */}
       <main>
         <Outlet
           context={{
@@ -75,7 +46,6 @@ function App() {
         />
       </main>
 
-      {/* 3. Rodapé Institucional */}
       <footer style={{
         textAlign: 'center',
         padding: 'var(--space-xl) var(--space-md)',
